@@ -1,0 +1,13 @@
+--- c17 Twall Results ---
+Continuous Delay (T_wall)       : 28.832642
+Calculated Discrete Delay (T_discrete): 29.106481
+
+Gate            Continuous      Discrete  
+------------------------------------------
+NAND2_1         9.2677          9         
+NAND2_2         28.2323         28        
+NAND2_3         37.5000         37        
+NAND2_4         18.7500         19        
+NAND2_5         64.0000         64        
+NAND2_6         64.0000         64        
+

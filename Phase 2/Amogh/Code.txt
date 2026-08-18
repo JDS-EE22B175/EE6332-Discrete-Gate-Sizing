@@ -1,0 +1,100 @@
+from gpkit.exceptions import PrimalInfeasible, UnknownInfeasible, Infeasible
+import subprocess
+import numpy as np
+import time
+import math
+
+def solve_gp(constraints):
+    objective = np.sum(Gsize)
+    mod = Model(objective, constraints)
+    sol = mod.solve(verbosity=0)
+    return list(sol['variables']['x']), np.sum(sol['variables']['x'])
+
+def is_sol_integer(sol, Nvar, eps=1e-2):
+    for i in range(Nvar):
+        if abs(round(sol[i]) - sol[i]) > eps:
+            return False
+    return True
+
+def branch_and_bound_gp(constraints):
+    eps = 1e-2
+    Nvar = N  # global or provided externally
+    best_sol = [np.inf] * Nvar
+    best_f = np.inf
+    best_frac_count = np.inf
+    best_sol_till = [np.inf] * Nvar
+    best_constraint = []
+
+    # Timeout setup
+    time_limit = min(100 * Nvar, 1800)
+    start_time = time.time()
+
+    # Stack for iterative DFS: (constraints)
+    stack = [constraints.copy()]
+
+    while stack and (time.time() - start_time < time_limit):
+        current_constraints = stack.pop()
+
+        try:
+            sizes, f = solve_gp(current_constraints)
+        except (PrimalInfeasible, UnknownInfeasible, Infeasible, subprocess.CalledProcessError):
+            continue
+        except Exception:
+            continue
+
+        if f > best_f or f > 1.4 * base_area:
+            continue
+
+        # Count fractional variables
+        count = 0
+        for i in range(Nvar):
+            frac = abs(round(sizes[i]) - sizes[i])
+            if frac > eps:
+                count += 1
+
+        if count < best_frac_count:
+            best_frac_count = count
+            best_sol_till = sizes.copy()
+            best_constraint = current_constraints.copy()
+
+        if is_sol_integer(sizes, Nvar, eps):
+            if f < best_f:
+                best_constraint = current_constraints.copy()
+                best_sol = sizes
+                best_f = f
+            continue
+
+        # Select branching variable: prioritize critical ones with highest fractional part
+        max_frac = -1
+        branch_var = None
+        for i in range(Nvar):
+            frac = abs(round(sizes[i]) - sizes[i])
+            if frac > eps and round(sizes[i], 1):
+                if is_critical[i] and frac > max_frac:
+                    max_frac = frac
+                    branch_var = i
+
+        if branch_var is None:
+            for i in range(Nvar):
+                frac = abs(round(sizes[i]) - sizes[i])
+                if frac > eps and frac > max_frac and round(sizes[i], 1):
+                    max_frac = frac
+                    branch_var = i
+
+        if branch_var is None:
+            continue  # nothing to branch on
+
+        # Branch: floor and ceil constraints
+        floor_val = int(np.floor(sizes[branch_var]))
+        ceil_val = int(np.ceil(sizes[branch_var]))
+
+        # Create new constraint sets
+        constraints1 = current_constraints.copy()
+        constraints1.append(Gsize[branch_var] <= floor_val)
+        stack.append(constraints1)
+
+        constraints2 = current_constraints.copy()
+        constraints2.append(Gsize[branch_var] >= ceil_val)
+        stack.append(constraints2)
+
+    return best_sol, best_f, best_sol_till, best_constraint

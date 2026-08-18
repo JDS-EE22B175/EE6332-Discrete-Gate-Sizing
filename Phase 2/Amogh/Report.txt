@@ -1,0 +1,370 @@
+\documentclass[11pt, titlepage]{article}
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float} % For precise positioning with [H]
+\usepackage[a4paper, total={6in, 9.5in}]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{minted}
+\usepackage{color}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{algorithm2e}
+\usepackage{algorithmic}
+\usepackage{natbib}
+\usepackage{url}
+\usepackage{dirtytalk}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newcommand{\argmin}{\mathop{\mathrm{argmin}}}
+\newcommand{\argmax}{\mathop{\mathrm{argmax}}}
+\newcommand{\minimize}{\mathop{\mathrm{minimize}}}
+\newcommand{\maximize}{\mathop{\mathrm{maximize}}}
+\newcommand{\st}{\mathop{\mathrm{subject\,to}}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\P{\mathbb{P}}
+\def\S{\mathbb{S}}
+\def\Cov{\mathrm{Cov}}
+\def\Var{\mathrm{Var}}
+\def\half{\frac{1}{2}}
+\def\quat{\frac{1}{4}}
+\def\sign{\mathrm{sign}}
+\def\supp{\mathrm{supp}}
+\def\th{\mathrm{th}}
+\def\tr{\mathrm{tr}}
+\def\dim{\mathrm{dim}}
+\def\dom{\mathrm{dom}}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolor}{rgb}{0.95,0.95,0.95}
+\definecolor{keywordcolor}{rgb}{0.0,0.2,0.7}
+\definecolor{stringcolor}{rgb}{0.58,0,0.2}
+\definecolor{commentcolor}{rgb}{0.25,0.5,0.35}
+
+\lstdefinestyle{mypython}{
+    backgroundcolor=\color{backcolor},
+    commentstyle=\color{commentcolor}\ttfamily,
+    keywordstyle=\color{keywordcolor}\bfseries,
+    stringstyle=\color{stringcolor},
+    numberstyle=\tiny\color{codegray},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    language=Python
+}
+
+\SetKwComment{Comment}{$\triangleright$\ }{}
+
+\title{
+    \textbf{EE6332: Modeling and Optimization in VLSI}\\[1em]
+    \large Final Project Report
+}
+\author{Amogh Agrawal\\EE22B087}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\pagenumbering{gobble}
+\tableofcontents
+\listoffigures
+\newpage
+\pagenumbering{arabic}
+
+\section{Phase 1: Timing and Area Optimization}
+
+\subsection{Q1: Determination of $T_{\text{wall}}$}
+
+The wall time, $T_{\text{wall}}$, was computed by applying Static Timing Analysis (STA) on a node-based formulation. The timing model yielded the following values for benchmark circuits:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}cc@{}}
+\toprule
+\textbf{ISCAS Circuit} & \textbf{$T_{\text{wall}}$ (ns)} \\ \midrule
+C17     & 28.833 \\
+C432    & 153.47 \\
+C880    & 118.92 \\
+C1908   & 177.58 \\
+C2670   & 178.69 \\
+C3540   & 220.71 \\
+C5315   & 203.07 \\
+C6288   & 564.64 \\
+C7552   & 167.86 \\
+\bottomrule
+\end{tabular}
+\caption{$T_{\text{wall}}$ results across different ISCAS circuits}
+\label{tab:twall_results}
+\end{table}
+
+\subsection{Q2: Area Optimization under Timing Constraints}
+
+To compute the minimum area ($A_{\min}$) subject to the constraint $T \leq T_{\text{spec}}$, we retained the STA framework but altered the objective to minimize total gate area. The following table captures results across multiple $T_{\text{spec}} = \alpha \cdot T_{\text{wall}}$ values:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Circuit} & $1.05\times T_{\text{wall}}$ & $1.10\times T_{\text{wall}}$ & $1.20\times T_{\text{wall}}$ & $1.30\times T_{\text{wall}}$ & $1.40\times T_{\text{wall}}$ & $1.50\times T_{\text{wall}}$ \\
+\midrule
+C17    & 199.13  & 182.72  & 156.32  & 136.11  & 120.20  & 107.39 \\
+C432   & 1009.86 & 782.78  & 567.11  & 460.31  & 397.88  & 368.31 \\
+C880   & 1305.59 & 1150.88 & 984.85  & 891.27  & 831.45  & 789.36 \\
+C1908  & 2429.08 & 2035.22 & 1697.96 & 1531.47 & 1437.45 & 1377.09 \\
+C2670  & 3394.52 & 3028.71 & 2762.46 & 2620.49 & 2525.70 & 2455.71 \\
+C3540  & 3279.56 & 2990.69 & 2810.36 & 2734.58 & 2692.98 & 2665.80 \\
+C5315  & 5123.68 & 4770.46 & 4440.02 & 4265.34 & 4151.61 & 4069.35 \\
+C6288  & 3716.87 & 3277.12 & 2949.73 & 2825.95 & 2769.09 & 2738.74 \\
+C7552  & 7372.97 & 6769.09 & 6253.26 & 5995.37 & 5834.92 & 5722.56 \\
+\bottomrule
+\end{tabular}
+\caption{Minimum area for varying $T_{\text{spec}}$ values}
+\label{tab:amin_results}
+\end{table}
+
+\subsection{Q3: Gate Size Trends on Critical vs. Non-Critical Paths}
+
+Gates on the critical path are higher in size to minimize propagation delay and meet timing requirements. Conversely, gates outside the critical path are smaller to conserve area and power, as they operate under more relaxed timing constraints.
+
+\subsection{Q4: Discrete Sizing Effects and Feasibility Strategies}
+
+Due to the convex nature of the continuous sizing problem, optimal solutions in the continuous domain often don't directly translate to discrete gate libraries. Discretization typically leads to increased area. Downsizing for Discretization always results in violation of Tspec due to the nature of the Convex Problem.
+
+To handle this, one strategy involves initially solving the problem using a relaxed constraint, say $T_{\text{spec}} = \alpha' \cdot T_{\text{wall}}$ (where $\alpha' > \alpha$), yielding extra slack.
+
+Slack is defined as:
+\begin{align}
+\text{Slack} = \text{Required Arrival Time} - \text{Actual Arrival Time}
+\end{align}
+
+Then, iteratively upsize gates starting from the output node where slack is negative, working backward toward the inputs. This propagation ensures timing is met while trying to retain minimal area.
+
+\subsection{Q5: Cell Library Drive Strength Selection Strategy}
+
+To decide on the appropriate drive strengths for various gate types like INV, NAND2-4, NOR2-4, a histogram of the frequency of selected gate sizes can be insightful. The sizes that occur most frequently can form the standard cell library. If a gate size is unavailable in the library, the next larger size can be substituted during synthesis, provided it helps restore positive slack without over-provisioning.
+
+\subsection{Plots}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{image.png}
+    \caption{TWall Vs No. of Gates}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{2.png}
+    \caption{C17}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{3.png}
+    \caption{C432}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{4.png}
+    \caption{C880}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{5.png}
+    \caption{C1908}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{6.png}
+    \caption{C2640}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{7.png}
+    \caption{C3540}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{8.png}
+    \caption{C5315}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{9.png}
+    \caption{C6288}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{10.png}
+    \caption{C7552}
+\end{figure}
+\section{Phase 2}
+\subsection{Branch-and-Bound GP Approach}
+
+To handle integer constraints in GP, I implemented a Branch-and-Bound technique.
+
+\subsection{What I Did}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Objective:} I aimed to minimize the total sum of the variables \texttt{Gsize}, subject to a given set of constraints.
+    \item \textbf{Solving GP:} I used the \texttt{gpkit} library to solve the relaxed GP problem. If the solver raised infeasibility exceptions, I simply skipped those cases.
+    \item \textbf{Checking Integrality:} I defined a small threshold $\varepsilon = 10^{-2}$ to check whether all variables are sufficiently close to integers.
+    \item \textbf{Search Strategy:}
+        \begin{itemize}
+            \item I employed a depth-first search (DFS) approach using a stack of constraint sets.
+            \item I kept track of the best integer solution found so far, as well as the one with the fewest fractional values (to guide future branching).
+        \end{itemize}
+    \item \textbf{Branching Logic:} For each solution that wasn't fully integral, I chose the most fractional variable to branch on. I gave preference to those I marked as \texttt{critical}. I then created two new branches by flooring and ceiling that variable.
+\end{itemize}
+
+\subsection{What I Got}
+
+At the end, my function returns:
+\begin{itemize}
+    \item \texttt{best\_sol}: the best integer solution I found,
+    \item \texttt{best\_f}: its corresponding objective value,
+    \item \texttt{best\_sol\_till}: the best approximate solution with fewest fractional variables,
+    \item \texttt{best\_constraint}: the associated constraint set that led to \texttt{best\_sol\_till}.
+\end{itemize}
+
+This approach gave me a systematic and flexible way to handle integer variables in geometric programming without relying on external MIP solvers.
+\subsection{The Branch and bound Code}
+\begin{lstlisting}[style=mypython, caption={Branch-and-Bound}]
+from gpkit.exceptions import PrimalInfeasible, UnknownInfeasible, Infeasible
+import subprocess
+import numpy as np
+import time
+import math
+
+def solve_gp(constraints):
+    objective = np.sum(Gsize)
+    mod = Model(objective, constraints)
+    sol = mod.solve(verbosity=0)
+    return list(sol['variables']['x']), np.sum(sol['variables']['x'])
+
+def is_sol_integer(sol, Nvar, eps=1e-2):
+    for i in range(Nvar):
+        if abs(round(sol[i]) - sol[i]) > eps:
+            return False
+    return True
+
+def branch_and_bound_gp(constraints):
+    eps = 1e-2
+    Nvar = N  # global or provided externally
+    best_sol = [np.inf] * Nvar
+    best_f = np.inf
+    best_frac_count = np.inf
+    best_sol_till = [np.inf] * Nvar
+    best_constraint = []
+
+    time_limit = min(100 * Nvar, 1800)
+    start_time = time.time()
+    stack = [constraints.copy()]
+
+    while stack and (time.time() - start_time < time_limit):
+        current_constraints = stack.pop()
+
+        try:
+            sizes, f = solve_gp(current_constraints)
+        except (PrimalInfeasible, UnknownInfeasible, Infeasible, subprocess.CalledProcessError):
+            continue
+        except Exception:
+            continue
+
+        if f > best_f or f > 1.4 * base_area:
+            continue
+
+        count = 0
+        for i in range(Nvar):
+            frac = abs(round(sizes[i]) - sizes[i])
+            if frac > eps:
+                count += 1
+
+        if count < best_frac_count:
+            best_frac_count = count
+            best_sol_till = sizes.copy()
+            best_constraint = current_constraints.copy()
+
+        if is_sol_integer(sizes, Nvar, eps):
+            if f < best_f:
+                best_constraint = current_constraints.copy()
+                best_sol = sizes
+                best_f = f
+            continue
+
+        max_frac = -1
+        branch_var = None
+        for i in range(Nvar):
+            frac = abs(round(sizes[i]) - sizes[i])
+            if frac > eps and round(sizes[i], 1):
+                if is_critical[i] and frac > max_frac:
+                    max_frac = frac
+                    branch_var = i
+
+        if branch_var is None:
+            for i in range(Nvar):
+                frac = abs(round(sizes[i]) - sizes[i])
+                if frac > eps and frac > max_frac and round(sizes[i], 1):
+                    max_frac = frac
+                    branch_var = i
+
+        if branch_var is None:
+            continue
+
+        floor_val = int(np.floor(sizes[branch_var]))
+        ceil_val = int(np.ceil(sizes[branch_var]))
+
+        constraints1 = current_constraints.copy()
+        constraints1.append(Gsize[branch_var] <= floor_val)
+        stack.append(constraints1)
+
+        constraints2 = current_constraints.copy()
+        constraints2.append(Gsize[branch_var] >= ceil_val)
+        stack.append(constraints2)
+
+    return best_sol, best_f, best_sol_till, best_constraint
+\end{lstlisting}
+
+\end{document}

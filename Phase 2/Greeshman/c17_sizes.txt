@@ -1,0 +1,8 @@
+Gate NAND2_1: Size 5
+Gate NAND2_2: Size 12
+Gate NAND2_3: Size 16
+Gate NAND2_4: Size 8
+Gate NAND2_5: Size 49
+Gate NAND2_6: Size 49
+
+Total Area: 139.0

@@ -1,0 +1,64 @@
+{
+    "t_wall_continuous_delay": 28.832639878789582,
+    "t_wall_continuous_sizes": {
+        "NAND2_1": 9.26766710760576,
+        "NAND2_2": 28.232332724278127,
+        "NAND2_3": 37.499999888996676,
+        "NAND2_4": 18.750000941618982,
+        "NAND2_5": 63.999999857480624,
+        "NAND2_6": 63.9999998409484
+    },
+    "t_wall_discrete_rounded_delay": 29.10648148148148,
+    "t_wall_discrete_rounded_area": 221.0,
+    "t_wall_discrete_rounded_sizes": {
+        "NAND2_1": 9.0,
+        "NAND2_2": 28.0,
+        "NAND2_3": 37.0,
+        "NAND2_4": 19.0,
+        "NAND2_5": 64.0,
+        "NAND2_6": 64.0
+    },
+    "gp_min_area_continuous_target_tspec": 37.48243184242646,
+    "gp_min_area_continuous_area": 136.11088505124934,
+    "gp_min_area_continuous_delay": 37.482431842426465,
+    "gp_min_area_continuous_sizes": {
+        "NAND2_1": 5.28356535422413,
+        "NAND2_2": 14.066718690094774,
+        "NAND2_3": 17.301836243333174,
+        "NAND2_4": 8.650918243035367,
+        "NAND2_5": 45.40392295762051,
+        "NAND2_6": 45.40392356294138
+    },
+    "gp_min_area_discrete_rounded_area": 135.0,
+    "gp_min_area_discrete_rounded_delay": 38.22222222222222,
+    "gp_min_area_discrete_rounded_sizes": {
+        "NAND2_1": 5.0,
+        "NAND2_2": 14.0,
+        "NAND2_3": 17.0,
+        "NAND2_4": 9.0,
+        "NAND2_5": 45.0,
+        "NAND2_6": 45.0
+    },
+    "multimove_target_tspec": 37.48243184242646,
+    "multimove_achieved_delay": 37.447712418300654,
+    "multimove_achieved_area": 138.0,
+    "multimove_sizes": {
+        "NAND2_1": 6.0,
+        "NAND2_2": 16.0,
+        "NAND2_3": 17.0,
+        "NAND2_4": 9.0,
+        "NAND2_5": 45.0,
+        "NAND2_6": 45.0
+    },
+    "bnb_target_tspec": 37.48243184242646,
+    "bnb_achieved_delay": 37.447712418300654,
+    "bnb_achieved_area": 138.0,
+    "bnb_sizes": {
+        "NAND2_1": 6.0,
+        "NAND2_2": 16.0,
+        "NAND2_3": 17.0,
+        "NAND2_4": 9.0,
+        "NAND2_5": 45.0,
+        "NAND2_6": 45.0
+    }
+}

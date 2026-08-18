@@ -1,0 +1,8 @@
+GateName: Size
+--------------
+NAND2_1: 64
+NAND2_2: 64
+NAND2_3: 18
+NAND2_4: 9
+NAND2_5: 40
+NAND2_6: 40

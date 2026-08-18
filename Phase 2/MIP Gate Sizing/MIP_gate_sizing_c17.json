@@ -1,0 +1,68 @@
+{
+  "netlist": "c17.txt",
+  "parameters": {
+    "P_INV": 1.0,
+    "C_unit": 1.0,
+    "DEFAULT_FIXED_OUTPUT_LOAD": 1000.0,
+    "MAX_INPUT_CAP": 50.0,
+    "MIN_GATE_SIZE": 1.0,
+    "MAX_GATE_SIZE": 64.0
+  },
+  "twall_optimization_mosek": {
+    "status": "optimal",
+    "continuous_delay_twall": 28.832639878789582,
+    "continuous_sizes_twall": {
+      "NAND2_1": 9.26766710760576,
+      "NAND2_2": 28.232332724278127,
+      "NAND2_3": 37.499999888996676,
+      "NAND2_4": 18.750000941618982,
+      "NAND2_5": 63.999999857480624,
+      "NAND2_6": 63.9999998409484
+    },
+    "discretized_delay": 29.10648148148148,
+    "discretized_area": 221.0,
+    "discretized_sizes": {
+      "NAND2_1": 9,
+      "NAND2_2": 28,
+      "NAND2_3": 37,
+      "NAND2_4": 19,
+      "NAND2_5": 64.0,
+      "NAND2_6": 64.0
+    },
+    "discretized_critical_path": [
+      "PI:N3",
+      "NAND2_1",
+      "NAND2_5"
+    ]
+  },
+  "min_area_optimization_cbc": {
+    "status": "optimal",
+    "target_t_spec": 37.48243184242646,
+    "continuous_area_minarea": 137.0000000079683,
+    "continuous_delay_minarea": 37.482431842426465,
+    "continuous_sizes_minarea": {
+      "NAND2_1": 6.000000007968327,
+      "NAND2_2": 13.999999999999996,
+      "NAND2_3": 17.999999999999996,
+      "NAND2_4": 9.000000000000002,
+      "NAND2_5": 44.99999999999999,
+      "NAND2_6": 44.99999999999999
+    },
+    "discretized_delay": 37.46031746031746,
+    "discretized_area": 137,
+    "discretized_sizes": {
+      "NAND2_1": 6,
+      "NAND2_2": 14,
+      "NAND2_3": 18,
+      "NAND2_4": 9,
+      "NAND2_5": 45,
+      "NAND2_6": 45
+    },
+    "discretized_critical_path": [
+      "PI:N6",
+      "NAND2_2",
+      "NAND2_3",
+      "NAND2_5"
+    ]
+  }
+}

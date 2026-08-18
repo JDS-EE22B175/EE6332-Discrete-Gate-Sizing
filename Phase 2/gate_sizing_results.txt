@@ -1,0 +1,24 @@
+--- T_wall Solution (MOSEK Continuous -> Discrete) ---
+Continuous T_wall: 28.8326
+Continuous Sizes (from MOSEK for T_wall):
+{
+  "NAND2_1": 9.26766710760576,
+  "NAND2_2": 28.232332724278127,
+  "NAND2_3": 37.499999888996676,
+  "NAND2_4": 18.750000941618982,
+  "NAND2_5": 63.999999857480624,
+  "NAND2_6": 63.9999998409484
+}
+
+Discrete Delay (from T_wall sizes): 29.1065
+Discrete Area (from T_wall sizes): 221.00
+Discrete Sizes (from T_wall continuous sizes):
+{
+  "NAND2_1": 9.0,
+  "NAND2_2": 28.0,
+  "NAND2_3": 37.0,
+  "NAND2_4": 19.0,
+  "NAND2_5": 64.0,
+  "NAND2_6": 64.0
+}
+
